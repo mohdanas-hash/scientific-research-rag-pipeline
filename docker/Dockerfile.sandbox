@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+# Create unprivileged sandbox user (UID/GID 1000)
+RUN groupadd -g 1000 sandbox && useradd -m -u 1000 -g 1000 sandbox
+
+# Minimal scientific stdlib + numpy only (no network clients installed)
+RUN pip install --no-cache-dir numpy==1.26.4
+
+WORKDIR /workspace
+USER 1000:1000
+
+CMD ["python", "experiment.py"]
