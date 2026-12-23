@@ -69,3 +69,4 @@ streamlit run frontend/app.py
 
 ## Integration Note for Person 1
 See [`docs/api_contracts.md`](docs/api_contracts.md). You can import `Paper`, `ExperimentRequest`, `ExperimentResult`, `Hypothesis`, `CriticReport`, `ResearchReport`, and `ResearchState` directly from `backend.schemas`, and call `get_vector_store().search_chunks(query, top_k=5)` without needing Docker/Postgres running locally (`InMemoryVectorStore` activates automatically when Postgres is unavailable).
+good to go 
